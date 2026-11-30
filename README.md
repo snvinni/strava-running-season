@@ -32,7 +32,7 @@ On claude.ai the page is published as an artifact that refreshes from Strava whe
 **Claude Code (plugin marketplace)**
 
 ```
-/plugin marketplace add <your-github-user>/strava-running-season
+/plugin marketplace add snvinni/strava-running-season
 /plugin install strava-running-season@strava-running-season
 ```
 
