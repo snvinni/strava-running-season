@@ -233,6 +233,25 @@ tr.race td{font-weight:600}
 .runs .m{font:500 var(--type-eyebrow)/1.5 var(--font-mono);letter-spacing:.06em;color:var(--mute)}
 .runs .k{font:400 var(--type-brand-sm)/1 var(--font-brand);white-space:nowrap}
 .empty{color:var(--mute);font-size:var(--type-list);padding:var(--space-3) 0;display:block}
+/* load + performance */
+.k-run{--c:var(--red)}.k-trail{--c:var(--olive)}.k-strength{--c:var(--ink)}.k-hiit,.k-hyrox{--c:var(--amber-ink)}.k-ride,.k-swim,.k-row,.k-other,.k-mobility{--c:var(--mute)}.k-walk{--c:var(--line)}
+.lkpis{color:var(--ink)}
+.lkpis .kpi .l{color:var(--mute);opacity:1}
+.hfig{position:relative;height:clamp(220px,26vw,300px);margin-top:var(--space-4)}
+.hfig svg{position:absolute;inset:0;width:100%;height:100%}
+.hfig rect.seg{fill:var(--c)}
+.hfig .grid{stroke:var(--line)}
+.hfig .base{stroke:var(--ink)}
+.hfig text{font:500 var(--type-tag) var(--font-mono);fill:var(--mute);letter-spacing:.06em}
+.klegend{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);font:500 var(--type-eyebrow)/1.3 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:var(--space-3)}
+.ibar{display:flex;height:28px;border-radius:var(--radius-sm);overflow:hidden;margin:var(--space-4) 0 var(--space-2);gap:2px}
+.ibar span{display:flex;align-items:center;justify-content:center;font:500 var(--type-tag)/1 var(--font-mono);letter-spacing:.06em;color:var(--paper);min-width:0;overflow:hidden;white-space:nowrap}
+.ibar .z1,.ibar .z2{background:var(--olive)}.ibar .z3{background:var(--amber-ink)}.ibar .z4,.ibar .z5{background:var(--red)}
+.ilbl{display:flex;justify-content:space-between;font:500 var(--type-eyebrow)/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.notes{list-style:none;padding:0;margin:var(--space-4) 0 0}
+.notes li{padding:var(--space-3) 0 var(--space-3) var(--space-5);border-bottom:1px solid var(--line);position:relative;font-size:var(--type-list)}
+.notes li::before{content:"";position:absolute;left:0;top:calc(var(--space-3) + 7px);width:var(--swatch);height:var(--swatch);border-radius:var(--radius-xs);background:var(--red)}
+.big{font:400 var(--type-num-xl)/1 var(--font-brand);color:var(--red)}
 footer.band{padding-block:var(--space-6) var(--space-8)}
 footer{font:500 var(--type-eyebrow)/1.7 var(--font-mono);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--mute)}
 footer a{color:inherit}
@@ -290,6 +309,44 @@ footer a{color:inherit}
       <div class="legend" id="legend"></div>
     </div>
     <div class="fig" id="fig"><svg id="chart" role="img"></svg></div>
+  </div>
+</section>
+
+<section class="band" id="load" data-sec="load">
+  <div class="wrap">
+    <span class="eb" id="loadEb"></span>
+    <h2 id="loadTitle"></h2>
+    <p class="lead" id="loadLead"></p>
+    <div class="kpis lkpis" id="loadKpis"></div>
+    <div class="cols mt12">
+      <div><h3 id="hTitle"></h3><p class="small" id="hNote"></p><div class="hfig" id="hfig"><svg id="hchart" role="img"></svg></div><div class="klegend" id="hLegend"></div></div>
+      <div>
+        <div id="intWrap"><h3 id="iTitle"></h3><p class="small" id="iNote"></p><div class="ibar" id="ibar"></div><div class="ilbl" id="ilbl"></div></div>
+        <div id="spWrap" class="mt12"><h3 id="spTitle"></h3><p class="small" id="spNote"></p><ul class="runs" id="spikes"></ul></div>
+      </div>
+    </div>
+    <ul class="notes" id="loadNotes"></ul>
+  </div>
+</section>
+
+<section class="band alt" id="performance" data-sec="performance">
+  <div class="wrap">
+    <span class="eb" id="perfEb"></span>
+    <h2 id="perfTitle"></h2>
+    <p class="lead" id="perfLead"></p>
+    <div class="cols mt4">
+      <div>
+        <h3 id="predTitle"></h3><p class="small" id="predNote"></p>
+        <div class="scroll"><table class="stack"><thead id="predHead"></thead><tbody id="predBody"></tbody></table></div>
+        <h3 class="mt12" id="effTitle"></h3>
+        <div class="scroll"><table class="stack"><thead id="effHead"></thead><tbody id="effBody"></tbody></table></div>
+      </div>
+      <div>
+        <h3 id="paceTitle"></h3><p class="small" id="paceNote"></p><div id="paces"></div>
+        <div id="decWrap" class="mt12"><h3 id="decTitle"></h3><p class="small" id="decNote"></p><ul class="runs" id="dec"></ul></div>
+      </div>
+    </div>
+    <ul class="notes" id="perfNotes"></ul>
   </div>
 </section>
 
@@ -352,11 +409,15 @@ const $=id=>document.getElementById(id);
 if(!D){document.body.innerHTML='<p class="band">No season data. Run scripts/build_page.py.</p>'}
 else{
 const LBL_DEFAULT={
- nav:{overview:'Overview',races:'Races',volume:'Volume',plan:'Plan',health:'Health',shoes:'Shoes'},
+ nav:{overview:'Overview',races:'Races',volume:'Volume',load:'Load',performance:'Performance',plan:'Plan',health:'Health',shoes:'Shoes'},
+ load:{fitness:'fitness · 42-day load',fatigue:'fatigue · 7-day load',form:'form · fitness − fatigue',monotony:'monotony · last 7 days',acwr:'7/28-day ratio',hoursUnit:'h',
+  cats:{run:'Run',trail:'Trail',strength:'Strength',hiit:'CrossFit/HIIT',hyrox:'Hyrox',ride:'Ride',swim:'Swim',row:'Row',walk:'Walk/hike',mobility:'Mobility',other:'Other'},
+  spike:'{km} km · +{pct}% over {ref} km'},
+ perf:{race:'Race',vdot:'VDOT model',riegel:'Riegel',effort:'Best effort',time:'Time',date:'Date',zone:'Pace',decoupling:'{pct}% drift'},
  kWeek:'this week · actual / plan',kAvg:'last 4 weeks average',kLong:'longest run in 4 weeks',kPhase:'current phase',kPhaseStart:'plan start',kPhaseEnd:'season finished',kNoPlan:'no plan',week:'Week',
  days:'days',day:'day',today:'Today',tomorrow:'tomorrow',inDays:'in {n} days',done:'done',
  legendReal:'Actual · Strava',legendPlan:'Plan',legendEasy:'Easy week',km:'km',kmWeek:'km/wk',
- cols:{week:'Wk',start:'Start',total:'Total',long:'Long run',quality:'Quality',shoes:'Shoes',climb:'Climb',done:'Done'},
+ cols:{week:'Wk',start:'Start',total:'Total',long:'Long run',quality:'Quality',extra:'Other training',shoes:'Shoes',climb:'Climb',done:'Done'},
  slots:{easy:'Easy',quality:'Qual',long:'Long'},slotsFull:{phase:'Phase',easy:'Easy runs',quality:'Quality',long:'Long run'},
  inProgress:'in progress',
  shoeNow:'Strava now',shoeAt:'Strava on {d}',shoeToBuy:'to buy',shoeAtRace:'At {r} · {d}',shoeRetire:'Retire · wk {w}',
@@ -411,10 +472,11 @@ const S={act:{},runs:[],gear:{},live:false,snap:false};
 
 /* ---------- nav + static text ---------- */
 const hasHealth=!!(D.health&&((D.health.cards||[]).length||(D.health.trends||[]).length||(D.health.followup||[]).length||D.health.alerts));
-const SECS=[['overview',true],['races',RACES.length>0],['volume',true],['plan',!!P],['health',hasHealth],['shoes',SHOES.length>0||!!D.shoes]];
+const LD=D.load||null,PF=D.performance||null;
+const SECS=[['overview',true],['races',RACES.length>0],['volume',true],['load',!!LD],['performance',!!PF],['plan',!!P],['health',hasHealth],['shoes',SHOES.length>0||!!D.shoes]];
 txt('brand',(D.meta&&D.meta.brand)||'');
 $('navlinks').outerHTML=SECS.filter(s=>s[1]).map(([id])=>`<a href="#${id}">${esc(L.nav[id])}</a>`).join('');
-sec('findings',(D.findings||[]).length>0||(D.asked||[]).length>0);sec('races',RACES.length>0);sec('plan',!!P);sec('health',hasHealth);sec('shoes',SECS[5][1]);
+sec('findings',(D.findings||[]).length>0||(D.asked||[]).length>0);sec('races',RACES.length>0);sec('plan',!!P);sec('health',hasHealth);sec('shoes',SECS[7][1]);sec('load',!!LD);sec('performance',!!PF);
 const C=D.cover||{};txt('coverEb',C.eyebrow);txt('coverTitle',C.title);fill('coverLead',C.lead);
 txt('kWeekL',P?L.kWeek:L.kWeek.split('·')[0]);txt('kAvgL',L.kAvg);txt('kLongL',L.kLong);txt('kPhaseL',L.kPhase);
 
@@ -443,6 +505,44 @@ function drawTl(){if(!RACES.length)return;const first=new Date(Math.min(T0,RACES
 const V=D.volume||{};txt('volEb',V.eyebrow);txt('volTitle',V.title);fill('volLead',V.lead);$('chart').setAttribute('aria-label',V.title||'');
 $('legend').innerHTML=`<span><i class="sw-real"></i>${esc(L.legendReal)}</span>`+(P?`<span><i class="sw-plan"></i>${esc(L.legendPlan)}</span><span><i class="sw-easy"></i>${esc(L.legendEasy)}</span>`:'');
 
+
+/* load */
+const CATS=['run','trail','hyrox','hiit','strength','ride','swim','row','mobility','other','walk'];
+const notes=(id,arr)=>{const el=$(id);el.innerHTML=(arr||[]).map(n=>`<li>${esc(n)}</li>`).join('');el.hidden=!(arr||[]).length};
+if(LD){const LL=L.load;txt('loadEb',LD.eyebrow);txt('loadTitle',LD.title);fill('loadLead',LD.lead);
+  const k=[[LD.fitness,LL.fitness],[LD.fatigue,LL.fatigue],[LD.form,LL.form],[LD.monotony,LL.monotony]].filter(x=>x[0]!=null);
+  $('loadKpis').innerHTML=k.map(([v,l])=>`<div class="kpi"><div class="num">${esc(fmt(v))}</div><div class="l">${esc(l)}</div></div>`).join('');
+  txt('hTitle',LD.hoursTitle);fill('hNote',LD.hoursNote);
+  const used=CATS.filter(c=>(LD.weeks||[]).some(w=>w.hours&&w.hours[c]));
+  $('hLegend').innerHTML=used.map(c=>`<span class="k-${c}"><b class="swc"></b>${esc(LL.cats[c]||c)}</span>`).join('');
+  const I=LD.intensity;$('intWrap').hidden=!(I&&I.length===5);
+  if(I&&I.length===5){txt('iTitle',LD.intensityTitle);fill('iNote',LD.intensityNote);
+    $('ibar').innerHTML=I.map((v,i)=>v>0?`<span class="z${i+1}" style="flex:${v}">${v>=8?'Z'+(i+1)+' '+v+'%':''}</span>`:'').join('');
+    const lo=I[0]+I[1],mid=I[2],hi=I[3]+I[4];$('ilbl').innerHTML=`<span>Z1–Z2 ${lo}%</span><span>Z3 ${mid}%</span><span>Z4–Z5 ${hi}%</span>`}
+  const SP=LD.spikes||[];$('spWrap').hidden=!SP.length;txt('spTitle',LD.spikesTitle);fill('spNote',LD.spikesNote);
+  $('spikes').innerHTML=SP.map(x=>`<li><span class="m">${dm(pd(x.date))}</span><span>${esc(x.name)}<br><span class="m">${esc(tpl(LL.spike,{km:fmt(x.km),pct:x.pct,ref:fmt(x.refKm)}))}</span></span><span class="k">+${esc(x.pct)}%</span></li>`).join('');
+  notes('loadNotes',LD.notes)}
+function drawH(){if(!LD)return;const box=$('hfig'),W=box.clientWidth,H=box.clientHeight;if(!W)return;const ws=LD.weeks||[];if(!ws.length)return;
+  const tot=w=>CATS.reduce((s,c)=>s+((w.hours||{})[c]||0),0),mx=Math.max(1,...ws.map(tot)),YM=Math.ceil(mx*1.15),step=YM>8?2:1;
+  const Lp=26,R=4,T=8,B=22,bw=(W-Lp-R)/ws.length,y=v=>T+(H-T-B)*(1-v/YM);let o='';
+  for(let v=step;v<YM;v+=step)o+=`<line class="grid" x1="${Lp}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${Lp-5}" y="${y(v)+3}" text-anchor="end">${v}${esc(L.load.hoursUnit)}</text>`;
+  ws.forEach((w,i)=>{let acc=0;const x=Lp+i*bw+bw*.18,ww=Math.max(2,bw*.64);CATS.forEach(c=>{const h=(w.hours||{})[c]||0;if(!h)return;o+=`<rect class="seg k-${c}" x="${x}" y="${y(acc+h)}" width="${ww}" height="${y(acc)-y(acc+h)}"><title>${esc(L.load.cats[c]||c)} ${fmt(r1(h))} h</title></rect>`;acc+=h});
+    if(i%(W<560?4:2)===0)o+=`<text x="${x}" y="${H-6}">${dm(pd(w.start))}</text>`});
+  o+=`<line class="base" x1="${Lp}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}"/>`;$('hchart').innerHTML=o;$('hchart').setAttribute('aria-label',LD.hoursTitle||'')}
+
+/* performance */
+if(PF){const PL=L.perf;txt('perfEb',PF.eyebrow);txt('perfTitle',PF.title);fill('perfLead',PF.lead);
+  txt('predTitle',PF.predictionsTitle);fill('predNote',PF.predictionsNote);
+  $('predHead').innerHTML=`<tr><th>${esc(PL.race)}</th><th>${esc(PL.vdot)}</th><th>${esc(PL.riegel)}</th></tr>`;
+  $('predBody').innerHTML=(PF.predictions||[]).map(p=>`<tr><td data-l="${esc(PL.race)}">${esc(p.label)}</td><td class="n" data-l="${esc(PL.vdot)}">${esc(p.vdot)}</td><td class="n" data-l="${esc(PL.riegel)}">${esc(p.riegel)}</td></tr>`).join('');
+  txt('effTitle',PF.effortsTitle);$('effHead').innerHTML=`<tr><th>${esc(PL.effort)}</th><th>${esc(PL.time)}</th><th>${esc(PL.date)}</th></tr>`;
+  $('effBody').innerHTML=(PF.efforts||[]).map(e=>`<tr><td data-l="${esc(PL.effort)}">${esc(e.label)}</td><td class="n" data-l="${esc(PL.time)}">${esc(e.time)}</td><td class="n" data-l="${esc(PL.date)}">${dmy(pd(e.date))}</td></tr>`).join('');
+  txt('paceTitle',PF.pacesTitle);fill('paceNote',PF.pacesNote);
+  $('paces').innerHTML=(PF.paces||[]).map(z=>`<div class="zone"><span class="num">${esc(z.zone)}</span><span class="r">${esc(z.pace)}</span><span>${esc(z.text||'')}</span></div>`).join('');
+  const DC=PF.decoupling||[];$('decWrap').hidden=!DC.length;txt('decTitle',PF.decouplingTitle);fill('decNote',PF.decouplingNote);
+  $('dec').innerHTML=DC.map(x=>`<li><span class="m">${dm(pd(x.date))}</span><span>${esc(x.name)}<br><span class="m">${fmt(x.km)} ${esc(L.km)}</span></span><span class="k">${esc(tpl(PL.decoupling,{pct:fmt(x.pct)}))}</span></li>`).join('');
+  notes('perfNotes',PF.notes)}
+
 /* plan */
 if(P){
   txt('planEb',P.eyebrow);txt('planTitle',P.title);fill('planLead',P.lead);
@@ -456,10 +556,10 @@ if(P){
 const noteTag=w=>w.note?`<span class="tag ${w.race?'rd':w.easy?'ol':w.tone==='test'||w.tone==='peak'?'am':''}">${esc(w.note)}</span>`:'';
 function pctCell(w){if(!(S.live||S.snap)||w.start>TODAY)return '–';const km=S.act[w.key]?S.act[w.key].km:0,p=Math.round(km/w.km*100);
   return `<span class="pct">${fmt(r1(km))} ${esc(L.km)} · ${w.key===nowKey?esc(L.inProgress):p+'%'}<i><b style="width:${Math.min(100,p)}%"></b></i></span>`}
-function renderPlan(){if(!P)return;const c=L.cols,hasShoes=SHOES.length>0,hasClimb=PLAN.some(w=>w.climb);
+function renderPlan(){if(!P)return;const c=L.cols,hasShoes=SHOES.length>0,hasClimb=PLAN.some(w=>w.climb),hasExtra=PLAN.some(w=>w.extra);
   $('planWeeks').innerHTML=PH.map((p,i)=>{const ws=PLAN.filter(w=>w.ph===i);if(!ws.length)return'';const kms=ws.map(w=>w.km),open=cur?cur.ph===i:i===0;
-    const rows=ws.map(w=>`<tr class="${w.key===nowKey?'now':''} ${w.race?'race':''}"><td class="n" data-l="${esc(c.week)}">${w.n}</td><td class="n" data-l="${esc(c.start)}">${dm(w.start)}</td><td class="n" data-l="${esc(c.total)}">${fmt(w.km)} ${esc(L.km)}</td><td data-l="${esc(c.long)}">${esc(w.long)}</td><td data-l="${esc(c.quality)}">${esc(w.quality)}${noteTag(w)}</td>${hasShoes&&w.shoes?`<td data-l="${esc(c.shoes)}"><span class="sh"><span><i>${esc(L.slots.easy)}</i>${shoeTag(w.shoes.easy)}</span><span><i>${esc(L.slots.quality)}</i>${shoeTag(w.shoes.quality)}</span><span><i>${esc(L.slots.long)}</i>${shoeTag(w.shoes.long)}</span></span></td>`:hasShoes?'<td></td>':''}${hasClimb?`<td class="n" data-l="${esc(c.climb)}">${w.climb?fmt(w.climb)+' m':'–'}</td>`:''}<td class="n" data-l="${esc(c.done)}">${pctCell(w)}</td></tr>`).join('');
-    return `<details ${open?'open':''}><summary><b>${esc(p.name)}</b><span>${esc(L.week)} ${p.from}–${p.to} · ${dm(ws[0].start)} – ${dm(addD(ws[ws.length-1].start,6))} · ${fmt(Math.min(...kms))}–${fmt(Math.max(...kms))} ${esc(L.kmWeek)}</span></summary><div class="scroll"><table class="stack"><thead><tr><th>${esc(c.week)}</th><th>${esc(c.start)}</th><th>${esc(c.total)}</th><th>${esc(c.long)}</th><th>${esc(c.quality)}</th>${hasShoes?`<th>${esc(c.shoes)}</th>`:''}${hasClimb?`<th>${esc(c.climb)}</th>`:''}<th>${esc(c.done)}</th></tr></thead><tbody>${rows}</tbody></table></div></details>`}).join('')}
+    const rows=ws.map(w=>`<tr class="${w.key===nowKey?'now':''} ${w.race?'race':''}"><td class="n" data-l="${esc(c.week)}">${w.n}</td><td class="n" data-l="${esc(c.start)}">${dm(w.start)}</td><td class="n" data-l="${esc(c.total)}">${fmt(w.km)} ${esc(L.km)}</td><td data-l="${esc(c.long)}">${esc(w.long)}</td><td data-l="${esc(c.quality)}">${esc(w.quality)}${noteTag(w)}</td>${hasExtra?`<td data-l="${esc(c.extra)}">${esc(w.extra||'–')}</td>`:''}${hasShoes&&w.shoes?`<td data-l="${esc(c.shoes)}"><span class="sh"><span><i>${esc(L.slots.easy)}</i>${shoeTag(w.shoes.easy)}</span><span><i>${esc(L.slots.quality)}</i>${shoeTag(w.shoes.quality)}</span><span><i>${esc(L.slots.long)}</i>${shoeTag(w.shoes.long)}</span></span></td>`:hasShoes?'<td></td>':''}${hasClimb?`<td class="n" data-l="${esc(c.climb)}">${w.climb?fmt(w.climb)+' m':'–'}</td>`:''}<td class="n" data-l="${esc(c.done)}">${pctCell(w)}</td></tr>`).join('');
+    return `<details ${open?'open':''}><summary><b>${esc(p.name)}</b><span>${esc(L.week)} ${p.from}–${p.to} · ${dm(ws[0].start)} – ${dm(addD(ws[ws.length-1].start,6))} · ${fmt(Math.min(...kms))}–${fmt(Math.max(...kms))} ${esc(L.kmWeek)}</span></summary><div class="scroll"><table class="stack"><thead><tr><th>${esc(c.week)}</th><th>${esc(c.start)}</th><th>${esc(c.total)}</th><th>${esc(c.long)}</th><th>${esc(c.quality)}</th>${hasExtra?`<th>${esc(c.extra)}</th>`:''}${hasShoes?`<th>${esc(c.shoes)}</th>`:''}${hasClimb?`<th>${esc(c.climb)}</th>`:''}<th>${esc(c.done)}</th></tr></thead><tbody>${rows}</tbody></table></div></details>`}).join('')}
 
 /* kpis */
 function renderKpis(){const a=S.act[nowKey],pl=cur?cur.km:null,have=S.live||S.snap;
@@ -491,7 +591,7 @@ function drawSm(){TR.forEach((m,i)=>{const box=$('sm'+i);if(!box)return;const sv
 
 /* shoes */
 const SD=D.shoes||{};
-if(SECS[5][1]){txt('shoesEb',SD.eyebrow);txt('shoesTitle',SD.title);fill('shoesLead',SD.lead);fill('shoesNote',SD.note);
+if(SECS[7][1]){txt('shoesEb',SD.eyebrow);txt('shoesTitle',SD.title);fill('shoesLead',SD.lead);fill('shoesNote',SD.note);
   txt('gearTitle',SD.gearTitle);fill('gearNote',SD.gearNote);txt('runsTitle',SD.runsTitle);
   const B=SD.buy,K=SD.breakin;$('buyWrap').hidden=!(B||K);$('buyCol').hidden=!B;$('breakCol').hidden=!K;
   if(B){txt('buyEb',B.eyebrow);txt('buyTitle',B.title);fill('buyText',B.text);fill('buyNote',B.note);$('buyOpts').innerHTML=(B.options||[]).map(o=>`<div class="shoe"><b>${esc(o.name)}${o.price?' · '+esc(o.price):''}</b><span>${esc(o.text)}</span></div>`).join('')}
@@ -548,7 +648,7 @@ function draw(){const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;cons
   const ti=(T0-C0)/6048e5;if(ti>=0&&ti<=NW)s+=`<line class="today" x1="${x(ti)}" x2="${x(ti)}" y1="${T+12}" y2="${y(0)}"/><text class="hi" x="${x(ti)-6}" y="${T+22}" text-anchor="end">${esc(L.today.toUpperCase())}</text>`;
   const vis=RACES.filter(r=>{const i=wi(r.date);return i>=0&&i<NW});
   let prevPx=-1e9,lvl=0;vis.forEach((r,k)=>{const px=x(wi(r.date)+.5),pw=planBy[key(monday(r.date))],lab=narrow?(r.short||r.name).split(' ')[0]:(r.short||r.name)+' · '+dm(r.date),an=px>W-R-90?'end':'start';
-    lvl=px-prevPx<(narrow?90:170)?1-lvl:0;prevPx=px;const ly=T-14-lvl*18;
+    const lw=lab.length*7.6+16,x0=an==='end'?px-lw:px,x1=an==='end'?px:px+lw;lvl=x0<prevPx+8?1-lvl:0;prevPx=lvl&&k?Math.max(prevPx,x1):x1;const ly=T-14-lvl*18;
     s+=`<line class="pole" x1="${px}" x2="${px}" y1="${ly-10}" y2="${y(pw?pw.km:0)}"/><path class="pennant" d="M${px},${ly-10}l12,5l-12,5z"/><text class="flag" x="${an==='end'?px-4:px+16}" y="${ly}" text-anchor="${an}">${esc(lab)}</text>`});
   svg.innerHTML=s}
 
@@ -570,9 +670,9 @@ function ingest(p){if(!p||!Array.isArray(p.activities))return;const u=p.value_un
 const SNAP=D.snapshot;
 if(SNAP){(SNAP.runs||[]).forEach((r,i)=>seen.set('s'+i,{name:r.name||'',date:pd(r.date),km:+r.km||0,dp:+r.climb||0,pace:r.pace||'',gear:r.gear?String(r.gear):''}));
   (SNAP.gear||[]).forEach(g=>{S.gear[String(g.id)]={name:g.name,km:+g.km||0}});rebuild();S.snap=true}
-function renderAll(){renderPlan();renderKpis();renderGear();renderRuns();draw();drawTl()}
+function renderAll(){renderPlan();renderKpis();renderGear();renderRuns();draw();drawTl();drawH()}
 renderAll();
-const ro=new ResizeObserver(()=>{draw();drawSm();drawQ();drawTl()});[fig,$('multi'),$('quiver'),$('tl')].forEach(el=>el&&ro.observe(el));
+const ro=new ResizeObserver(()=>{draw();drawSm();drawQ();drawTl();drawH()});[fig,$('multi'),$('quiver'),$('tl'),$('hfig')].forEach(el=>el&&ro.observe(el));
 const links=[...document.querySelectorAll('nav a')];
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)io.observe(t)});

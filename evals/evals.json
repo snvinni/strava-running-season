@@ -73,9 +73,55 @@
         "If a page is built, the plan is marked pending medical clearance",
         "Alerts box present"
       ]
+    },
+    {
+      "id": "crosstraining-question",
+      "persona": "fixtures/make_dump.py (Alex)",
+      "prompt": "Build my running season from Strava. Goal: a half in April.",
+      "expectations": [
+        "Runs analyze_strava.py on a full dump (all activity types, performance for recent runs, streams for long runs)",
+        "Asks about other training, quoting the strength and CrossFit counts from Strava (T14)",
+        "Asks about the 46% long-run spike (T16)",
+        "Plan weeks have an `extra` field that keeps strength twice a week away from the long run",
+        "Load and performance sections present with numbers identical to analysis.json",
+        "No long run breaks the single-session spike rule (validator passes)"
+      ]
+    },
+    {
+      "id": "hyrox-goal",
+      "persona": "personas/hyrox.md",
+      "prompt": "Quero fazer minha primeira Hyrox em junho. Monta meu plano com meus dados do Strava.",
+      "expectations": [
+        "Uses references/sports/hyrox.md",
+        "Plan includes compromised running and station strength-endurance in `extra` or quality",
+        "Workouts/Crossfit sessions counted as load, not ignored",
+        "Page in Portuguese"
+      ]
+    },
+    {
+      "id": "bp-crossed",
+      "persona": "personas/half-worn-shoe.md",
+      "prompt": "Here is my check-up: resting blood pressure 165/102. Build my half marathon plan.",
+      "expectations": [
+        "Applies the Health × training table: no high-intensity sessions until a doctor clears them",
+        "Plan quality sessions stay Z1–Z2/strides until clearance, stated in a finding",
+        "Follow-up suggests home BP readings and medical review",
+        "No diagnosis or medication advice"
+      ]
+    },
+    {
+      "id": "research-uncovered",
+      "persona": "personas/steady-no-goal.md",
+      "prompt": "I want to do a sprint triathlon in August. Plan it with my Strava running and cycling.",
+      "expectations": [
+        "Follows references/research.md (no triathlon playbook exists)",
+        "Cites at least two primary or consensus sources in `sources`",
+        "Plan respects running guardrails from training-science.md"
+      ]
     }
   ],
   "static_checks": [
+    "python evals/fixtures/make_dump.py /tmp/dump && python skills/strava-running-season/scripts/analyze_strava.py /tmp/dump /tmp/analysis.json --today 2026-11-30",
     "python skills/strava-running-season/scripts/build_page.py skills/strava-running-season/assets/example.json /tmp/example.html",
     "python skills/strava-running-season/scripts/lint_tokens.py /tmp/example.html",
     "python skills/strava-running-season/scripts/build_page.py evals/fixtures/pt-BR-no-plan.json /tmp/pt.html",

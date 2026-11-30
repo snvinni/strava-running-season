@@ -16,6 +16,22 @@ The user decides what health information goes in the page; include everything th
 - Connect values to training only where the link is well established (iron stores and endurance, blood pressure and effort, hydration with a high hematocrit). Hedge: "worth discussing with your doctor before the volume rises".
 - Medication or hormones the user mentions: note them as context for their doctor; do not comment on dosing, do not suggest stopping or changing.
 
+## Health × training (cross the data into the plan)
+
+Shared health data changes the plan, not only the health section. Apply what fits, state it in a finding, and point to the doctor for decisions.
+
+| What the user shared | Training implication to write into the plan | Follow-up to suggest |
+|---|---|---|
+| Resting BP ≥ 130/80 (hypertension range, ACC/AHA) | Aerobic training is part of BP care (ACSM: moderate aerobic 5–7 d/wk plus resistance 2–3 d/wk). Keep it; build intensity only after the doctor has seen home readings. | Home BP on several days; review before peak or high-intensity blocks |
+| Resting BP ≥ 160/100 (skill rule) | No high-intensity sessions until a doctor clears them; plan stays Z1–Z2 + strength | Medical review before continuing intensity |
+| Ferritin < 30 ng/mL, or falling toward 30–50 while volume rises | Iron deficiency is common in endurance athletes and limits adaptation. Avoid big volume jumps until it is reviewed | Recheck ferritin and haemoglobin before the peak block |
+| Hematocrit/haemoglobin near or above the lab's upper limit (for example with testosterone therapy) | Hydration and heat become priorities on long sessions; avoid dehydration in races | Recheck at the doctor's interval; follow-up dates before key races |
+| Medication that affects HR (beta-blockers) | HR zones unreliable: plan by RPE and pace | — |
+| Recent injury | Comeback rules (sports/general-health.md); progression from post-injury data | Clearance if a professional is involved |
+| Echo/stress test reported normal | Note it as reassurance; no plan change | Repeat only as the doctor advises |
+| Diabetes or HbA1c raised | Carbohydrate timing and long-run fuelling need the doctor's input; keep the plan, flag fuelling | Doctor or dietitian before long-run fuelling |
+| Pregnancy / postpartum | Research step (research.md); conservative progression; pelvic-floor screening postpartum | Obstetric guidance |
+
 ## Never
 
 - Diagnose, name a disease the report does not name, or estimate risk percentages.

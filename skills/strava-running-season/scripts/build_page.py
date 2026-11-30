@@ -103,6 +103,33 @@ def validate(d):
                 if isinstance(w.get("km"), (int, float)) and w["km"] > prev["km"] * 1.2 + 2:
                     e.append(f"{tag}: volume jumps more than ~20% from the previous week ({prev['km']} → {w['km']})")
             prev = w
+        # single-session spike rule (Frandsen et al. 2025): long run vs longest of the prior 4 weeks
+        for i, w in enumerate(weeks):
+            if i == 0 or w.get("tone") in ("race", "test"):
+                continue
+            prior = [x.get("longKm", 0) or 0 for x in weeks[max(0, i - 4):i] if x.get("tone") != "race"]
+            ref = max(prior) if prior else 0
+            lk = w.get("longKm", 0) or 0
+            if ref and lk > max(ref * 1.10, ref + 1.5) + 0.01:
+                e.append(f"plan.weeks[{i}] (week {i+1}): long run {lk} km exceeds the longest of the prior 4 weeks "
+                         f"({ref} km) by more than 10% / 1.5 km")
+
+    cats = {"run", "trail", "strength", "hiit", "hyrox", "ride", "swim", "row", "walk", "mobility", "other"}
+    ld = d.get("load")
+    if ld:
+        need(ld.get("title"), "load.title is required")
+        it = ld.get("intensity")
+        if it is not None:
+            need(isinstance(it, list) and len(it) == 5 and 95 <= sum(it) <= 105, "load.intensity must be 5 percentages (Z1–Z5) summing to ~100")
+        for i, w in enumerate(ld.get("weeks") or []):
+            need(is_date(w.get("start")), f"load.weeks[{i}].start must be YYYY-MM-DD")
+            for k in (w.get("hours") or {}):
+                need(k in cats, f"load.weeks[{i}].hours key '{k}' must be one of {sorted(cats)}")
+    pf = d.get("performance")
+    if pf:
+        need(pf.get("title"), "performance.title is required")
+        for i, p in enumerate(pf.get("predictions") or []):
+            need(p.get("label") and p.get("vdot") and p.get("riegel"), f"performance.predictions[{i}] needs label, vdot, riegel")
 
     h = d.get("health") or {}
     for i, c in enumerate(h.get("cards") or []):

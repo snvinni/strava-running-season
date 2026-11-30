@@ -20,6 +20,13 @@ Quote the number in the question. Offer concrete options. Write in the user's la
 | T12 | Runs concentrated on 1–2 days with ≥ 4 days between | low | "Your runs bunch on {days}. Could one move mid-week?" | Yes / No | week structure |
 | T13 | Weekly volume dropped > 30% in the last 4 weeks vs the 8 before | high | "Volume dropped from {a} to {b} km a week recently. What happened?" | Injury or pain / Busy / On purpose | comeback, health |
 
+| T14 | Non-running activities in the last 12 weeks (WeightTraining, Workout, Crossfit, HIIT, Hyrox-named, Ride, Swim…) | high | "Strava shows {n} {type} sessions a week. What are they, and do you want to keep them in the plan?" | Keep as is / Keep fewer / It's a goal too (Hyrox, strength) | `extra` per week, hybrid playbook, load section |
+| T15 | No heart rate on runs | medium | "Your runs have no heart-rate data. Do you have a strap or watch? Otherwise I'll plan by effort and pace." | Have HR, will use it / No HR | zones become RPE/pace; intensity section omitted |
+| T16 | A run in the last 8 weeks > 10% longer than the longest of the previous 30 days | high | "Your {km} km run on {date} was {pct}% longer than anything in the month before. Was it a race or a one-off?" | Race / One-off / Building on purpose | spikes finding; long-run progression starts from the pre-spike level unless it was a race |
+| T17 | HR zones estimated from age | low | "Your heart-rate zones come from an age formula. Know your max or threshold heart rate?" | Yes (give it) / No | zones; intensity note |
+
+Numbers for every trigger come from `analysis.json` → `triggers` (produced by `scripts/analyze_strava.py`). Do not recompute them by eye.
+
 ## Rules
 
 - Health-related triggers (T3, T6, T13 with "injury") always outrank shoes and goals.

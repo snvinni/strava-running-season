@@ -1,6 +1,6 @@
 ---
 name: strava-running-season
-description: Builds a personal running-season web page from the user's Strava data (Strava MCP connector, Strava subscription), after asking about goals, races and health, and asking follow-ups prompted by the data such as shoe mileage or rising volume. Use when a runner asks for a training plan, season overview, race preparation, shoe rotation or a running report from Strava.
+description: Builds an evidence-based personal running-season web page from the user's full Strava history (Strava MCP connector, Strava subscription) crossed with the health data they share, after an interview and data-driven follow-up questions. Covers road, trail, Hyrox and running with strength or CrossFit. Use when a runner asks for a training plan, season overview, race preparation, shoe rotation or a running report from Strava.
 ---
 
 # Strava running season
@@ -23,9 +23,9 @@ Copy this checklist into your task list and tick it as you go:
 
 ```
 - [ ] 1. Check Strava access
-- [ ] 2. Pull the data
+- [ ] 2. Pull all Strava data, run analyze_strava.py
 - [ ] 3. Interview, round 1 (goals and constraints)
-- [ ] 4. Analyse, then interview round 2 (data-driven questions)
+- [ ] 4. Data-driven questions, research the sport, design the plan (Strava × health)
 - [ ] 5. Write data.json
 - [ ] 6. Build, lint, visual check
 - [ ] 7. Deliver
@@ -35,9 +35,15 @@ Copy this checklist into your task list and tick it as you go:
 
 Call the Strava connector's `eligibility` (or `get_athlete_profile`). If the Strava tools are missing, stop and explain: connect Strava in the app's connector settings, and note Strava's MCP needs an active Strava subscription. You cannot connect it for them. Do not continue on invented data.
 
-### 2. Pull the data
+### 2. Pull the data and run the analysis
 
-Read `references/strava-data.md` for the calls, the unit handling and what to compute. In short: 16–26 weeks of `list_activities` (paginate), `get_gear` for shoes, `get_athlete_zones`, `get_athlete_best_efforts`, and profile for units and weight. Compute weekly volume, long-run trend, climbing, consistency, pace drift in easy runs and shoe mileage before asking anything.
+Read `references/strava-data.md`. Fetch **everything**, not only runs: 26 weeks of all activities (every page), average HR for recent runs (`get_activity_performance`), streams for recent long runs, strength-set details, zones, best efforts, gear and profile. Save each raw response into a dump folder, then:
+
+```bash
+python scripts/analyze_strava.py dump/ analysis.json
+```
+
+`analysis.json` holds every number you will quote: weekly volume by sport, fitness/fatigue/form, monotony, single-run spikes, time in zones, decoupling, efficiency trend, VDOT predictions and paces, cross-training, shoes, and the data triggers that fired. Do not recompute these by eye.
 
 ### 3. Interview, round 1
 
@@ -49,17 +55,25 @@ Read `references/interview.md`. Ask at most 4 questions per round with the quest
 - keep doing what they already do, just track it
 - coming back from an injury or a break
 
-Then: race details, days available, strength training, and health they want to share (injuries, exams, conditions, medication that affects training). Accept exam PDFs or photos.
+Then: race details, days available, **other training they do and whether they log it (strength, CrossFit, Hyrox, cycling…)**, and health they want to share (injuries, exams, conditions, medication that affects training). Accept exam PDFs or photos.
 
 ### 4. Analyse, then interview round 2
 
 Run the triggers in `references/data-triggers.md` against the computed metrics. Each trigger that fires becomes a question that quotes the number, for example "Your daily trainer is at 540 km. Want options for a replacement?" Ask the 2–4 most important ones. Their answers decide which page sections exist.
 
-Then design the plan with `references/training.md` and the shoe rotation with `references/shoes.md`. If the user wants shoe options with prices, search the web and date the prices.
+Then design the plan:
+
+1. Pick the playbook in `references/sports/` (road, trail, hyrox, hybrid-strength, general-health). If the sport, distance or condition is not covered, **research it first** with `references/research.md` (position stands, systematic reviews, recognised coaches) and cite what you used.
+2. Apply `references/training.md` with the evidence in `references/training-science.md`: start from the real 4-week average, follow the single-run spike rule, keep ~80% easy, fit strength and CrossFit/Hyrox around the key runs (`extra` per week).
+3. **Cross health with training** using the "Health × training" table in `references/health-and-safety.md`: blood pressure, iron, hematocrit, medication and injuries change intensity, progression and follow-up dates, not just the health cards.
+4. Use the athlete's own data to set paces (VDOT paces from `analysis.json`) and to judge readiness (decoupling < 5% on long runs, efficiency trend).
+5. Plan the shoe rotation with `references/shoes.md`. If the user wants shoe options with prices, search the web and date the prices.
 
 ### 5. Write data.json
 
 Follow `references/data-schema.md` exactly; `assets/example.json` is a complete example. Sections appear only when their data exists:
+
+Load and performance sections come from `analysis.json` → `page` whenever there is data; the plan, health and shoe sections depend on the goal:
 
 | Goal | Races | Plan | Shoes | Health |
 |---|---|---|---|---|
@@ -94,6 +108,9 @@ When the user reports a run, a race result, an injury or new exams: re-pull Stra
 - `references/data-triggers.md`: metric thresholds and the question each one asks
 - `references/strava-data.md`: tool calls, units, metric formulas
 - `references/training.md`: phases, progression limits, sessions, zones
+- `references/training-science.md`: the evidence behind every rule, with citations
+- `references/research.md`: how to research a sport or condition not covered
+- `references/sports/`: playbooks (road, trail, hyrox, hybrid-strength, general-health)
 - `references/shoes.md`: rotation roles, wear limits, buying criteria
 - `references/health-and-safety.md`: what to show, what never to say, red flags
 - `references/wording.md`: voice, sentence patterns, glossary, translation
@@ -101,4 +118,4 @@ When the user reports a run, a race result, an injury or new exams: re-pull Stra
 - `references/design-system.md`: the visual system, for reference only
 - `references/publishing.md`: artifact capabilities, file delivery, privacy
 - `assets/template.html`, `assets/example.json`, `assets/example.html`
-- `scripts/build_page.py`, `scripts/lint_tokens.py`, `scripts/screenshot.py`
+- `scripts/analyze_strava.py`, `scripts/build_page.py`, `scripts/lint_tokens.py`, `scripts/screenshot.py`

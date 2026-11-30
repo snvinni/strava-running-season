@@ -23,6 +23,31 @@ Use `search_activities` instead of paging when the question is narrow (one race,
 - If the athlete is imperial, write the page in miles and change `labels.km` to "mi"; keep shoe limits in km internally and convert for display (600–800 km ≈ 375–500 mi).
 - Count as runs: `Run`, `TrailRun`, `VirtualRun`. Walks and hikes are context, not volume.
 
+## Save everything, then run the analysis script
+
+Save each raw response to a dump folder (layout in the header of `scripts/analyze_strava.py`), then:
+
+```bash
+python scripts/analyze_strava.py dump/ analysis.json
+```
+
+It computes all metrics below plus load, single-run spikes, intensity distribution, decoupling, efficiency trend, VDOT predictions and paces, cross-training and the fired triggers. Its `page` block gives `load`, `performance` and `snapshot` ready for data.json; you add the text.
+
+To get the most out of Strava:
+
+| Data | How to fetch | Used for |
+|---|---|---|
+| All activities (not only runs) | `list_activities`, 26 weeks, all pages, `use_preferred_units: false` | load, cross-training, consistency |
+| Average HR per run | `get_activity_performance` for the last ~30–40 runs (it also gives perceived exertion when logged) | intensity distribution, efficiency trend |
+| Streams | `get_activity_streams` with `resolution: 200` for the 6–10 most recent long or steady runs (≥ 45 min): time, heart_rate, velocity_smooth, distance, grade_smooth, moving | decoupling, precise time in zones |
+| Strength sets | `get_strength_workout_details`, batched for recent WeightTraining/Workout ids | what the gym sessions contain (heavy legs?) |
+| Zones | `get_athlete_zones` (check `heart_rate_zone_source`) | zones, trigger T17 |
+| Best efforts | `get_athlete_best_efforts` for Run and TrailRun, all-time and current year | VDOT, predictions |
+| Gear | `get_gear` | rotation, T1/T10/T11 |
+| Profile | `get_athlete_profile` | units, weight (shoe wear, health context), training focus |
+
+`list_activities` has no average HR, so intensity needs performance or streams. Do not skip it when the user has an HR device.
+
 ## Metrics to compute (in code, not by eye)
 
 Write a short script; do not estimate in prose.

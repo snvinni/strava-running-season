@@ -1,5 +1,7 @@
 # Training plan rules
 
+Read `training-science.md` for the evidence behind these rules and the playbook for the goal in `sports/` (road, trail, hyrox, hybrid-strength, general-health). For anything not covered, follow `research.md` first.
+
 The plan is a list of weeks in data.json. The template draws it; these rules decide what goes in it. They are general endurance-training practice for recreational runners, not medical advice.
 
 ## Start point
@@ -9,7 +11,9 @@ The plan is a list of weeks in data.json. The template draws it; these rules dec
 
 ## Progression
 
+- **Single-run rule:** no long run more than 10% (or 1.5 km) longer than the longest of the previous 4 weeks (Frandsen et al. 2025; build_page.py rejects it).
 - Raise weekly km by about 5–10%; never more than 20% (build_page.py rejects larger jumps).
+- Count cross-training: a CrossFit or Hyrox class is a hard day; heavy legs are not the day before the long run. Write other sessions in each week's `extra`.
 - An easy week every 3rd or 4th week at ~70–80% of the previous week (`tone: "easy"`).
 - Long run ≈ 30–40% of the week early on, ≤ 50% for low-volume runners near the peak. Grow it ~1 km per week.
 - Peak long run: half marathon 18–20 km; marathon 30–32 km; trail race ≈ 70–80% of race distance or race-duration minus 1 h, with ≥ 75% of race D+ in a week.

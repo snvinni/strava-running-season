@@ -35,6 +35,18 @@ For each race: name, date, distance, elevation gain, surface (road/trail), and g
 - Exams: accept PDFs or photos; read them; include all values the user shares (see health-and-safety.md for how).
 - Never insist. "Nothing to share" is a complete answer.
 
+### Q6. Other training (always ask; pre-fill from Strava)
+
+"Besides running, do you train anything else: strength or gym, CrossFit, Hyrox, cycling, swimming, team sports? Do you log it in Strava or somewhere else?"
+- If Strava already shows it (trigger T14), quote it: "Strava shows 2 strength sessions a week and CrossFit every other week. Is that right, and do you want to keep it?"
+- Options: logs it in Strava / does it but doesn't log it / doesn't do it.
+- Follow-ups: sessions per week, rough content (heavy legs? classes? Hyrox simulations?), and whether it is a goal in its own right (Hyrox race, strength target) or support for running.
+- If it is not logged, ask for typical sessions per week and duration and count them in the plan's `extra` field and the load estimate. Suggest logging them in Strava with heart rate so the next update can see them.
+
+### Q7. Data quality (only if triggers T15/T17 fire)
+
+"Your heart-rate zones come from an age formula. Do you know your max heart rate or a threshold heart rate from a test or race?" and, with no heart-rate data at all: "Do you run with a heart-rate strap or watch? Without it I'll use effort (RPE) and pace."
+
 ### Q5. Comeback details (only for comebacks)
 
 Weeks off, cause, current pain (none / some / only after), cleared by a professional (yes / no / not needed).
@@ -47,6 +59,7 @@ Weeks off, cause, current pain (none / some / only after), cleared by a professi
 | Race details | the user named the race and the web gives date, distance and elevation |
 | Days per week | 8+ weeks of Strava show the same number of runs ±1 |
 | Strength | Strava has WeightTraining/Workout entries on a regular pattern |
+| Other training | never skip; pre-fill the question with what Strava shows |
 | Units | always from the athlete profile; never ask |
 
 Record every answer you used in `asked` in data.json (short question, short answer) so the page shows what it was built on.
