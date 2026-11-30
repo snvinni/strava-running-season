@@ -9,7 +9,7 @@ An Agent Skill that turns your Strava history into a personal running-season pag
 1. **Checks your Strava connection.** It reads your Strava data through the Strava connector, which needs an active Strava subscription.
 2. **Reads your history first**: weekly volume, long runs, climbing, consistency, heart-rate zones and shoes.
 3. **Asks what Strava cannot show**: your goal (a race, a target volume, just keep going, or a comeback), race details, available days and anything about your health.
-4. **Asks about what it noticed**, quoting the numbers. For example: "Your Pegasus is at 446 km. Want options for a replacement?" or "You went from 14 to 21 km a week in a month. Longer races, or faster at your current distance?"
+4. **Asks about what it noticed**, quoting the numbers. For example: "Your daily trainer is at 540 km. Want options for a replacement?" or "You went from 14 to 21 km a week in a month. Longer races, or faster at your current distance?"
 5. **Builds the page in your language**: overview, races with countdowns, plan against actual, a week-by-week plan with the shoe for every session, health cards and trends, and shoe wear projected to race day.
 
 On claude.ai the page is published as an artifact that refreshes from Strava when you open it. In other agents you get a single HTML file that works offline.

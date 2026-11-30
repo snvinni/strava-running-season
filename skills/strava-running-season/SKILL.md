@@ -53,7 +53,7 @@ Then: race details, days available, strength training, and health they want to s
 
 ### 4. Analyse, then interview round 2
 
-Run the triggers in `references/data-triggers.md` against the computed metrics. Each trigger that fires becomes a question that quotes the number, for example "Your Pegasus is at 446 km. Want options for a replacement?" Ask the 2–4 most important ones. Their answers decide which page sections exist.
+Run the triggers in `references/data-triggers.md` against the computed metrics. Each trigger that fires becomes a question that quotes the number, for example "Your daily trainer is at 540 km. Want options for a replacement?" Ask the 2–4 most important ones. Their answers decide which page sections exist.
 
 Then design the plan with `references/training.md` and the shoe rotation with `references/shoes.md`. If the user wants shoe options with prices, search the web and date the prices.
 

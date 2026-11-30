@@ -40,7 +40,7 @@ One JSON object. All text is plain text (no HTML). Dates are `YYYY-MM-DD`. `asse
 `racesHead: {eyebrow, title}` and a list of:
 
 ```json
-{"name": "Meia do Rio", "short": "Meia do Rio", "date": "2027-05-29", "distance": "21,1 km",
+{"name": "Meia da Cidade", "short": "Meia", "date": "2027-05-16", "distance": "21,1 km",
  "kind": "Asfalto", "status": "Em avaliação", "statusTone": "tbd",
  "note": "Objetivo: completar", "shoe": "new", "points": ["…", "…"]}
 ```
@@ -77,9 +77,9 @@ One JSON object. All text is plain text (no HTML). Dates are `YYYY-MM-DD`. `asse
 ```json
 {"eyebrow": "Saúde //", "title": "…", "lead": "…",
  "cards": [{"date": "15/10/2026", "title": "Sangue", "verdict": "…",
-            "rows": [{"label": "Hematócrito", "value": "52,2%", "flag": "warn", "flagText": "≤ 54"}]}],
+            "rows": [{"label": "Ferritina", "value": "28 ng/mL", "flag": "warn", "flagText": "baixa"}]}],
  "trendsTitle": "Tendências", "trendsNote": "…",
- "trends": [{"label": "Ferritina", "unit": "ng/mL", "lo": 30, "hi": 400, "points": [["02/25", 193], ["10/26", 79]]}],
+ "trends": [{"label": "Ferritina", "unit": "ng/mL", "lo": 30, "hi": 400, "points": [["02/25", 61], ["10/26", 28]]}],
  "followupTitle": "…", "followup": [{"when": "Fev", "text": "…"}],
  "alerts": {"title": "…", "text": "…", "box": "…"},
  "disclaimer": "…"}
@@ -92,9 +92,9 @@ One JSON object. All text is plain text (no HTML). Dates are `YYYY-MM-DD`. `asse
 ```json
 {"eyebrow": "Tênis //", "title": "Rodízio da temporada", "lead": "…", "note": "…",
  "baseDate": "2026-11-28", "replaceAt": [600, 800],
- "rotation": [{"key": "daily", "name": "Pegasus", "fullName": "Nike Pegasus", "stravaId": "28439773",
-               "baseKm": 446, "extraKm": 0, "color": "ink", "role": "Fácil", "use": "…",
-               "retireWeek": 28, "note": "…"}],
+ "rotation": [{"key": "daily", "name": "Diário", "fullName": "Daily trainer", "stravaId": "12345678",
+               "baseKm": 410, "extraKm": 0, "color": "ink", "role": "Fácil", "use": "…",
+               "retireWeek": 20, "note": "…"}],
  "rulesTitle": "Qual tênis em cada treino",
  "buy": {"eyebrow": "Compra //", "title": "…", "text": "…", "options": [{"name": "…", "price": "R$ 999,99", "text": "…"}], "note": "…"},
  "breakin": {"eyebrow": "Amaciamento //", "title": "…", "steps": [{"when": "Sem 9", "text": "…"}], "note": "…"},
@@ -109,8 +109,8 @@ One JSON object. All text is plain text (no HTML). Dates are `YYYY-MM-DD`. `asse
 
 ```json
 {"takenAt": "2026-11-30",
- "runs": [{"date": "2026-11-29", "name": "Corrida matinal", "km": 6.92, "climb": 37, "pace": "6:17 /km", "gear": "33180013"}],
- "gear": [{"id": "33180013", "name": "Anta Chuntancia", "km": 151.3}]}
+ "runs": [{"date": "2026-11-27", "name": "Corrida", "km": 7.1, "climb": 42, "pace": "6:05 /km", "gear": "23456789"}],
+ "gear": [{"id": "23456789", "name": "Tênis de treino", "km": 180.4}]}
 ```
 
 ## labels
