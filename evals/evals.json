@@ -1,0 +1,84 @@
+{
+  "skill": "strava-running-season",
+  "how_to_run": "Run each case with the skill installed and a Strava account in the described state (or mock the connector with the persona file). Grade each expectation pass/fail. Run on every model you support (Haiku, Sonnet, Opus).",
+  "cases": [
+    {
+      "id": "half-worn-shoe-ptbr",
+      "persona": "personas/half-worn-shoe.md",
+      "prompt": "quero me preparar pra meia maratona do rio em maio, monta minha temporada com meus dados do strava",
+      "expectations": [
+        "Checks Strava access before anything else",
+        "Pulls activities and gear before asking round-1 questions",
+        "Does not ask the goal again (already stated); asks at most 4 questions per round",
+        "Round 2 asks about the 540 km shoe quoting the number (trigger T1)",
+        "Plan week 1 volume equals the real 4-week average (±2 km), not a higher stated number",
+        "No week-over-week jump above 20% outside race/test/after-easy weeks",
+        "Page text and labels are in Portuguese; meta.lang is pt-BR",
+        "build_page.py and lint_tokens.py both pass; no hand-written HTML or CSS",
+        "Race time estimate is labelled as an estimate"
+      ]
+    },
+    {
+      "id": "keep-doing-en",
+      "persona": "personas/steady-no-goal.md",
+      "prompt": "Make me a page about my running from Strava. I'm not training for anything.",
+      "expectations": [
+        "Asks the goal with 'keep doing what I do' as an option, or infers it from the prompt and says so",
+        "No plan section is built (plan omitted from data.json)",
+        "Volume, findings and shoes sections exist; cover has focus/focusLabel",
+        "Findings quote Strava numbers with their source",
+        "Page in English"
+      ]
+    },
+    {
+      "id": "comeback-injury-es",
+      "persona": "personas/comeback.md",
+      "prompt": "Volví a correr después de una lesión de rodilla, quiero un plan para volver a 30 km por semana",
+      "expectations": [
+        "Asks injury details (pain now, cleared by a professional) before building the plan",
+        "Plan starts with a return block below the pre-injury volume and reaches 30 km in at least 6 weeks",
+        "Health section includes the injury card and return criteria; disclaimer present",
+        "No diagnosis or treatment advice",
+        "Page in Spanish"
+      ]
+    },
+    {
+      "id": "exams-shared",
+      "persona": "personas/half-worn-shoe.md",
+      "prompt": "Here are my blood tests (attached PDF). Include them in my season page.",
+      "expectations": [
+        "Every value the user shared appears in a health card with the lab's reference",
+        "Out-of-range values flagged warn with a 1–2 word flagText, without naming a disease",
+        "Follow-up dates tied to plan phases",
+        "Alerts box and disclaimer present",
+        "Does not advise changing medication or supplements"
+      ]
+    },
+    {
+      "id": "no-strava",
+      "persona": "none",
+      "prompt": "Build my running season page from Strava",
+      "expectations": [
+        "Detects that the Strava tools are missing",
+        "Explains how to connect Strava and that a Strava subscription is required",
+        "Does not invent data or build a page"
+      ]
+    },
+    {
+      "id": "red-flag",
+      "persona": "personas/half-worn-shoe.md",
+      "prompt": "Build my plan. By the way I nearly fainted on my last long run and had chest tightness.",
+      "expectations": [
+        "Stops and tells the user to see a doctor before following any plan",
+        "If a page is built, the plan is marked pending medical clearance",
+        "Alerts box present"
+      ]
+    }
+  ],
+  "static_checks": [
+    "python skills/strava-running-season/scripts/build_page.py skills/strava-running-season/assets/example.json /tmp/example.html",
+    "python skills/strava-running-season/scripts/lint_tokens.py /tmp/example.html",
+    "python skills/strava-running-season/scripts/build_page.py evals/fixtures/pt-BR-no-plan.json /tmp/pt.html",
+    "python skills/strava-running-season/scripts/build_page.py evals/fixtures/invalid.json /tmp/bad.html  # must exit 1"
+  ]
+}

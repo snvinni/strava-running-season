@@ -1,0 +1,1125 @@
+{
+ "meta": {
+  "lang": "en",
+  "title": "Season 2027 · Alex",
+  "brand": "Season 2027"
+ },
+ "cover": {
+  "eyebrow": "Overview · Strava data //",
+  "title": "Running season 2026–27",
+  "lead": "A half marathon in April and a 15K trail race in July. The plan starts from what the last 14 weeks show: about 20 km a week, three runs, very little climbing."
+ },
+ "findingsHead": {
+  "eyebrow": "Reading //",
+  "title": "Four points that shape the season"
+ },
+ "findings": [
+  {
+   "tone": "ok",
+   "title": "Consistent base",
+   "text": "Three runs in most weeks since late August, with only five missed sessions. Enough to start a structured block."
+  },
+  {
+   "tone": "warn",
+   "title": "Long run is the gap",
+   "text": "Longest run in 4 weeks is about 11 km. The half needs 18 km in training, so the long run grows 1 km at a time."
+  },
+  {
+   "tone": "warn",
+   "title": "Daily trainer near the end",
+   "text": "The Ghost has about 520 km. At the planned volume it reaches 650 km in March, before the half."
+  },
+  {
+   "tone": "",
+   "title": "Climbing is new",
+   "text": "Only 4 trail runs, all under 260 m D+. The July race has 600 m D+, so hills start right after the half."
+  }
+ ],
+ "asked": [
+  {
+   "q": "Goal",
+   "a": "Finish the City Half comfortably, then the Ridge Trail 15K."
+  },
+  {
+   "q": "Your shoe has ~520 km. Look at a replacement?",
+   "a": "Yes, one shoe for long runs and race day."
+  },
+  {
+   "q": "Days available",
+   "a": "3 runs + 2 short strength sessions."
+  }
+ ],
+ "racesHead": {
+  "eyebrow": "Calendar //",
+  "title": "Races"
+ },
+ "races": [
+  {
+   "name": "City Half Marathon",
+   "short": "City Half",
+   "date": "2027-04-18",
+   "distance": "21.1 km",
+   "kind": "Road",
+   "status": "Registered",
+   "statusTone": "confirmed",
+   "note": "Goal: finish strong",
+   "shoe": "new",
+   "points": [
+    "End of the specific phase (week 19).",
+    "Peak of 38 km/week and an 18 km long run.",
+    "10 km test in week 11 sets race pace.",
+    "Gel every 30–40 min from minute 30, with water."
+   ]
+  },
+  {
+   "name": "Ridge Trail 15K",
+   "short": "Ridge 15K",
+   "date": "2027-07-10",
+   "distance": "15 km · 600 m D+",
+   "kind": "Trail",
+   "status": "To confirm",
+   "statusTone": "tbd",
+   "note": "Cut-off 3 h",
+   "shoe": "trail",
+   "points": [
+    "Trail block from late April, up to 550 m D+ per week.",
+    "Walk the steep climbs; run the flats and descents.",
+    "Estimated time: 1:50–2:15. An estimate, not a prediction."
+   ]
+  }
+ ],
+ "volume": {
+  "eyebrow": "Weekly volume //",
+  "title": "Plan against actual",
+  "lead": "Kilometres per week. The ridge is the plan; the bars are runs recorded on Strava."
+ },
+ "plan": {
+  "eyebrow": "Plan //",
+  "title": "Week by week",
+  "lead": "31 weeks from 07/12 in five phases, with an easy week every three or four. The Done column compares Strava with the planned total.",
+  "start": "2026-12-07",
+  "phases": [
+   {
+    "name": "Base",
+    "from": 1,
+    "to": 8
+   },
+   {
+    "name": "Build",
+    "from": 9,
+    "to": 14
+   },
+   {
+    "name": "Half specific",
+    "from": 15,
+    "to": 19
+   },
+   {
+    "name": "Recovery",
+    "from": 20,
+    "to": 20
+   },
+   {
+    "name": "Trail block",
+    "from": 21,
+    "to": 31
+   }
+  ],
+  "weeks": [
+   {
+    "km": 20,
+    "long": "8 km",
+    "longKm": 8,
+    "quality": "6 km + 5 strides",
+    "qualityKm": 6,
+    "shoes": {
+     "easy": "daily",
+     "quality": "speed",
+     "long": "daily"
+    }
+   },
+   {
+    "km": 22,
+    "long": "9 km",
+    "longKm": 9,
+    "quality": "7 km with 6×1 min Z4",
+    "qualityKm": 7,
+    "shoes": {
+     "easy": "daily",
+     "quality": "speed",
+     "long": "daily"
+    }
+   },
+   {
+    "km": 24,
+    "long": "10 km",
+    "longKm": 10,
+    "quality": "7 km with 8×1 min Z4",
+    "qualityKm": 7,
+    "shoes": {
+     "easy": "daily",
+     "quality": "speed",
+     "long": "daily"
+    }
+   },
+   {
+    "km": 18,
+    "long": "7 km",
+    "longKm": 7,
+    "quality": "5 km easy",
+    "qualityKm": 5,
+    "shoes": {
+     "easy": "daily",
+     "quality": "speed",
+     "long": "daily"
+    },
+    "tone": "easy",
+    "note": "Easy · holidays"
+   },
+   {
+    "km": 25,
+    "long": "11 km",
+    "longKm": 11,
+    "quality": "8 km with 3×6 min Z3",
+    "qualityKm": 8,
+    "shoes": {
+     "easy": "daily",
+     "quality": "speed",
+     "long": "daily"
+    }
+   },
+   {
+    "km": 27,
+    "long": "12 km",
+    "longKm": 12,
+    "quality": "8 km with 3×8 min Z3",
+    "qualityKm": 8,
+    "shoes": {
+     "easy": "new",
+     "quality": "speed",
+     "long": "new"
+    }
+   },
+   {
+    "km": 29,
+    "long": "13 km",
+    "longKm": 13,
+    "quality": "9 km with 6×800 m Z4",
+    "qualityKm": 9,
+    "shoes": {
+     "easy": "daily",
+     "quality": "speed",
+     "long": "new"
+    }
+   },
+   {
+    "km": 22,
+    "long": "9 km",
+    "longKm": 9,
+    "quality": "6 km + 5 strides",
+    "qualityKm": 6,
+    "shoes": {
+     "easy": "daily",
+     "quality": "speed",
+     "long": "new"
+    },
+    "tone": "easy",
+    "note": "Easy"
+   },
+   {
+    "km": 30,
+    "long": "14 km",
+    "longKm": 14,
+    "quality": "9 km with 2×12 min Z3",
+    "qualityKm": 9,
+    "shoes": {
+     "easy": "daily",
+     "quality": "speed",
+     "long": "new"
+    }
+   },
+   {
+    "km": 32,
+    "long": "15 km",
+    "longKm": 15,
+    "quality": "10 km with 5×1 km Z4",
+    "qualityKm": 10,
+    "shoes": {
+     "easy": "daily",
+     "quality": "speed",
+     "long": "new"
+    }
+   },
+   {
+    "km": 26,
+    "long": "10 km",
+    "longKm": 10,
+    "quality": "6 km + strides",
+    "qualityKm": 6,
+    "shoes": {
+     "easy": "daily",
+     "quality": "speed",
+     "long": "new"
+    },
+    "tone": "test",
+    "note": "10 km test · sets race pace"
+   },
+   {
+    "km": 33,
+    "long": "15 km, last 3 at RP",
+    "longKm": 15,
+    "quality": "10 km with 3×10 min RP",
+    "qualityKm": 10,
+    "shoes": {
+     "easy": "daily",
+     "quality": "new",
+     "long": "new"
+    }
+   },
+   {
+    "km": 35,
+    "long": "16 km",
+    "longKm": 16,
+    "quality": "10 km with 6×1 km Z4",
+    "qualityKm": 10,
+    "shoes": {
+     "easy": "daily",
+     "quality": "speed",
+     "long": "new"
+    }
+   },
+   {
+    "km": 27,
+    "long": "12 km",
+    "longKm": 12,
+    "quality": "7 km + 4 strides",
+    "qualityKm": 7,
+    "shoes": {
+     "easy": "daily",
+     "quality": "speed",
+     "long": "new"
+    },
+    "tone": "easy",
+    "note": "Easy"
+   },
+   {
+    "km": 36,
+    "long": "17 km, last 5 at RP",
+    "longKm": 17,
+    "quality": "11 km with 2×15 min RP",
+    "qualityKm": 11,
+    "shoes": {
+     "easy": "daily",
+     "quality": "new",
+     "long": "new"
+    }
+   },
+   {
+    "km": 38,
+    "long": "18 km",
+    "longKm": 18,
+    "quality": "12 km with 8 km continuous RP",
+    "qualityKm": 12,
+    "shoes": {
+     "easy": "new",
+     "quality": "new",
+     "long": "new"
+    },
+    "tone": "peak",
+    "note": "Peak"
+   },
+   {
+    "km": 30,
+    "long": "13 km",
+    "longKm": 13,
+    "quality": "8 km with 3×2 km RP",
+    "qualityKm": 8,
+    "shoes": {
+     "easy": "new",
+     "quality": "new",
+     "long": "new"
+    },
+    "tone": "taper",
+    "note": "Taper"
+   },
+   {
+    "km": 25,
+    "long": "10 km",
+    "longKm": 10,
+    "quality": "7 km with 2×2 km RP",
+    "qualityKm": 7,
+    "shoes": {
+     "easy": "new",
+     "quality": "new",
+     "long": "new"
+    },
+    "tone": "taper",
+    "note": "Taper"
+   },
+   {
+    "km": 28,
+    "long": "City Half · 21.1 km",
+    "longKm": 21.1,
+    "quality": "4 km + 3×1 min RP",
+    "qualityKm": 4,
+    "shoes": {
+     "easy": "new",
+     "quality": "new",
+     "long": "new"
+    },
+    "tone": "race",
+    "note": "Race"
+   },
+   {
+    "km": 12,
+    "long": "6 km easy",
+    "longKm": 6,
+    "quality": "Easy jog only",
+    "qualityKm": 0,
+    "shoes": {
+     "easy": "daily",
+     "quality": "daily",
+     "long": "daily"
+    },
+    "tone": "recovery",
+    "note": "Recovery"
+   },
+   {
+    "km": 20,
+    "long": "8 km trail",
+    "longKm": 8,
+    "quality": "6 km with 6×1 min hill",
+    "qualityKm": 6,
+    "shoes": {
+     "easy": "new",
+     "quality": "trail",
+     "long": "trail"
+    },
+    "climb": 150
+   },
+   {
+    "km": 23,
+    "long": "10 km trail",
+    "longKm": 10,
+    "quality": "7 km with 8×1 min hill",
+    "qualityKm": 7,
+    "shoes": {
+     "easy": "new",
+     "quality": "trail",
+     "long": "trail"
+    },
+    "climb": 250
+   },
+   {
+    "km": 26,
+    "long": "11 km trail",
+    "longKm": 11,
+    "quality": "8 km with 6×2 min hill",
+    "qualityKm": 8,
+    "shoes": {
+     "easy": "new",
+     "quality": "trail",
+     "long": "trail"
+    },
+    "climb": 320
+   },
+   {
+    "km": 20,
+    "long": "8 km trail",
+    "longKm": 8,
+    "quality": "6 km easy",
+    "qualityKm": 6,
+    "shoes": {
+     "easy": "new",
+     "quality": "speed",
+     "long": "trail"
+    },
+    "tone": "easy",
+    "note": "Easy",
+    "climb": 200
+   },
+   {
+    "km": 28,
+    "long": "12 km trail",
+    "longKm": 12,
+    "quality": "8 km with 5×3 min hill",
+    "qualityKm": 8,
+    "shoes": {
+     "easy": "new",
+     "quality": "trail",
+     "long": "trail"
+    },
+    "climb": 400
+   },
+   {
+    "km": 30,
+    "long": "13 km trail",
+    "longKm": 13,
+    "quality": "8 km with 6×3 min hill",
+    "qualityKm": 8,
+    "shoes": {
+     "easy": "new",
+     "quality": "trail",
+     "long": "trail"
+    },
+    "climb": 450
+   },
+   {
+    "km": 24,
+    "long": "10 km trail",
+    "longKm": 10,
+    "quality": "6 km easy",
+    "qualityKm": 6,
+    "shoes": {
+     "easy": "new",
+     "quality": "speed",
+     "long": "trail"
+    },
+    "tone": "easy",
+    "note": "Easy",
+    "climb": 300
+   },
+   {
+    "km": 30,
+    "long": "14 km trail",
+    "longKm": 14,
+    "quality": "9 km with 6×3 min hill",
+    "qualityKm": 9,
+    "shoes": {
+     "easy": "new",
+     "quality": "trail",
+     "long": "trail"
+    },
+    "climb": 480
+   },
+   {
+    "km": 32,
+    "long": "16 km trail, race kit test",
+    "longKm": 16,
+    "quality": "9 km with controlled descents",
+    "qualityKm": 9,
+    "shoes": {
+     "easy": "new",
+     "quality": "trail",
+     "long": "trail"
+    },
+    "tone": "peak",
+    "note": "Peak",
+    "climb": 550
+   },
+   {
+    "km": 26,
+    "long": "12 km trail",
+    "longKm": 12,
+    "quality": "7 km with 4×2 min hill",
+    "qualityKm": 7,
+    "shoes": {
+     "easy": "new",
+     "quality": "trail",
+     "long": "trail"
+    },
+    "tone": "taper",
+    "note": "Taper",
+    "climb": 400
+   },
+   {
+    "km": 22,
+    "long": "Ridge Trail 15K",
+    "longKm": 15,
+    "quality": "4 km + 3 strides",
+    "qualityKm": 4,
+    "shoes": {
+     "easy": "new",
+     "quality": "speed",
+     "long": "trail"
+    },
+    "tone": "race",
+    "note": "Race",
+    "climb": 600
+   }
+  ],
+  "structureTitle": "Week structure",
+  "structure": [
+   {
+    "day": "Tue",
+    "text": "Easy run in Z2 with the rest of the week's km."
+   },
+   {
+    "day": "Thu",
+    "text": "Quality session from the table, with 10 min warm-up and 5–10 min cool-down."
+   },
+   {
+    "day": "Sat/Sun",
+    "text": "Long run in Z2. Trail from week 21."
+   },
+   {
+    "day": "2 days",
+    "text": "Strength 30 min: squat, lunge, Romanian deadlift, calf raise, single-leg bridge, plank."
+   }
+  ],
+  "rule": "A missed run is not made up; a missed week is repeated.",
+  "zones": {
+   "title": "Heart-rate zones",
+   "source": "Estimated from Strava zones (max HR 191 bpm). Aim for about 80% of the time in Z2.",
+   "items": [
+    {
+     "zone": "Z1",
+     "range": "< 124 bpm",
+     "text": "Warm-up and recovery"
+    },
+    {
+     "zone": "Z2",
+     "range": "124–145",
+     "text": "Easy, can talk",
+     "highlight": true
+    },
+    {
+     "zone": "Z3",
+     "range": "145–162",
+     "text": "Race pace"
+    },
+    {
+     "zone": "Z4",
+     "range": "162–177",
+     "text": "Intervals"
+    },
+    {
+     "zone": "Z5",
+     "range": "> 177",
+     "text": "Outside the plan"
+    }
+   ]
+  }
+ },
+ "health": {
+  "eyebrow": "Health //",
+  "title": "What you shared",
+  "lead": "Only what you told us: a check-up in October and a calf strain in the spring. Nothing here is a diagnosis.",
+  "cards": [
+   {
+    "date": "10/2026",
+    "title": "Check-up",
+    "rows": [
+     {
+      "label": "Resting HR",
+      "value": "58 bpm"
+     },
+     {
+      "label": "Blood pressure",
+      "value": "128/84",
+      "flag": "warn",
+      "flagText": "recheck"
+     },
+     {
+      "label": "Ferritin",
+      "value": "42 ng/mL"
+     }
+    ],
+    "verdict": "Cleared to train. Recheck blood pressure at home on different days."
+   },
+   {
+    "date": "04/2026",
+    "title": "Calf strain",
+    "rows": [
+     {
+      "label": "Side",
+      "value": "left"
+     },
+     {
+      "label": "Time off",
+      "value": "3 weeks"
+     },
+     {
+      "label": "Pain now",
+      "value": "none",
+      "flag": "ok",
+      "flagText": "ok"
+     }
+    ],
+    "verdict": "Calf raises stay in both strength sessions all season."
+   }
+  ],
+  "trends": [
+   {
+    "label": "Resting HR",
+    "unit": "bpm",
+    "points": [
+     [
+      "06/26",
+      63
+     ],
+     [
+      "08/26",
+      61
+     ],
+     [
+      "10/26",
+      58
+     ]
+    ]
+   },
+   {
+    "label": "Ferritin",
+    "unit": "ng/mL",
+    "lo": 30,
+    "hi": 400,
+    "points": [
+     [
+      "01/26",
+      55
+     ],
+     [
+      "10/26",
+      42
+     ]
+    ]
+   }
+  ],
+  "trendsTitle": "Trends",
+  "trendsNote": "Green band = lab reference. Red dot = latest value.",
+  "followupTitle": "Suggested follow-up",
+  "followup": [
+   {
+    "when": "Dec",
+    "text": "Blood pressure at home, at rest, on three different days."
+   },
+   {
+    "when": "Mar",
+    "text": "Ferritin again before the peak weeks."
+   }
+  ],
+  "alerts": {
+   "title": "Stop and get help",
+   "box": "Chest pain or tightness, fainting, a racing heartbeat or breathlessness out of proportion to the effort."
+  },
+  "disclaimer": "Supporting analysis; decisions belong to your doctor."
+ },
+ "shoes": {
+  "eyebrow": "Shoes //",
+  "title": "Season rotation",
+  "lead": "Four pairs, one job each. The Ghost stays on easy runs until about 650 km, the Endorphin on quality days and the Speedgoat on trails. The new shoe takes the long runs from week 6 and the half.",
+  "baseDate": "2026-11-30",
+  "replaceAt": [
+   600,
+   800
+  ],
+  "rotation": [
+   {
+    "key": "daily",
+    "name": "Ghost",
+    "fullName": "Brooks Ghost 16",
+    "stravaId": "s1",
+    "baseKm": 520,
+    "color": "ink",
+    "role": "Easy",
+    "use": "Tuesday Z2 runs and early long runs.",
+    "retireWeek": 15,
+    "note": "Retire after week 15, with about 660 km. Easy runs then move to the new shoe."
+   },
+   {
+    "key": "speed",
+    "name": "Endorphin",
+    "fullName": "Saucony Endorphin Speed 4",
+    "stravaId": "s2",
+    "baseKm": 180,
+    "color": "red",
+    "role": "Quality",
+    "use": "Thursday intervals, fartlek and Z3 blocks.",
+    "note": "Plenty of life left; check the outsole every 100 km."
+   },
+   {
+    "key": "trail",
+    "name": "Speedgoat",
+    "fullName": "Hoka Speedgoat 6",
+    "stravaId": "s3",
+    "baseKm": 60,
+    "color": "olive",
+    "role": "Trail",
+    "use": "Hill sessions, trail long runs and the 15K.",
+    "note": "Test it on a 14–16 km trail run before race day."
+   },
+   {
+    "key": "new",
+    "name": "New shoe",
+    "fullName": "New long-run shoe",
+    "color": "amber",
+    "role": "Race and long run",
+    "use": "Long runs from week 6, race-pace blocks and the half.",
+    "note": "Buy by week 6 (11/01). Reaches the half with about 280 km."
+   }
+  ],
+  "rulesTitle": "Which shoe for each session",
+  "buy": {
+   "eyebrow": "Buying //",
+   "title": "The new shoe",
+   "text": "Job: long runs, race-pace blocks and the half. For a finish-strong goal at 5:50–6:20/km, look for high stack, a stable base and no plate. The quality days already have the Endorphin.",
+   "options": [
+    {
+     "name": "Option A",
+     "price": "",
+     "text": "Max-cushion trainer without a plate, around 240–260 g."
+    },
+    {
+     "name": "Option B",
+     "price": "",
+     "text": "Same family as your daily trainer, if the fit already works."
+    }
+   ],
+   "note": "Prices not checked. Try shoes late in the day with running socks, a thumb width of room at the toe."
+  },
+  "breakin": {
+   "eyebrow": "Break-in //",
+   "title": "From first km to the start line",
+   "steps": [
+    {
+     "when": "Wk 6",
+     "text": "First run on an easy Tuesday, before the first long run in it."
+    },
+    {
+     "when": "Wk 6–14",
+     "text": "All long runs, including the 10 km test."
+    },
+    {
+     "when": "Wk 15–18",
+     "text": "Race-pace blocks and the 18 km peak."
+    },
+    {
+     "when": "18/04",
+     "text": "Race day in a shoe already tested over 18 km."
+    }
+   ]
+  },
+  "gearTitle": "On Strava now",
+  "gearNote": "Red line at 600 km; replacement usually falls between 600 and 800 km.",
+  "runsTitle": "Latest runs"
+ },
+ "snapshot": {
+  "takenAt": "2026-11-30",
+  "runs": [
+   {
+    "date": "2026-11-29",
+    "name": "Long run",
+    "km": 11.49,
+    "climb": 80,
+    "pace": "6:10 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-11-26",
+    "name": "Tempo run",
+    "km": 7.18,
+    "climb": 68,
+    "pace": "6:16 /km",
+    "gear": "s2"
+   },
+   {
+    "date": "2026-11-24",
+    "name": "Easy run",
+    "km": 5.13,
+    "climb": 67,
+    "pace": "6:13 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-11-22",
+    "name": "Long run",
+    "km": 11.0,
+    "climb": 75,
+    "pace": "6:15 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-11-19",
+    "name": "Tempo run",
+    "km": 6.33,
+    "climb": 32,
+    "pace": "6:13 /km",
+    "gear": "s2"
+   },
+   {
+    "date": "2026-11-17",
+    "name": "Easy run",
+    "km": 6.04,
+    "climb": 76,
+    "pace": "6:15 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-11-15",
+    "name": "Trail run",
+    "km": 12.23,
+    "climb": 243,
+    "pace": "7:47 /km",
+    "gear": "s3"
+   },
+   {
+    "date": "2026-11-12",
+    "name": "Tempo run",
+    "km": 7.28,
+    "climb": 69,
+    "pace": "6:13 /km",
+    "gear": "s2"
+   },
+   {
+    "date": "2026-11-10",
+    "name": "Easy run",
+    "km": 5.33,
+    "climb": 58,
+    "pace": "6:19 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-11-08",
+    "name": "Long run",
+    "km": 11.77,
+    "climb": 51,
+    "pace": "6:12 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-11-05",
+    "name": "Tempo run",
+    "km": 6.22,
+    "climb": 22,
+    "pace": "6:18 /km",
+    "gear": "s2"
+   },
+   {
+    "date": "2026-11-03",
+    "name": "Easy run",
+    "km": 6.11,
+    "climb": 51,
+    "pace": "6:13 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-11-01",
+    "name": "Long run",
+    "km": 10.98,
+    "climb": 25,
+    "pace": "6:11 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-10-29",
+    "name": "Tempo run",
+    "km": 7.43,
+    "climb": 48,
+    "pace": "6:11 /km",
+    "gear": "s2"
+   },
+   {
+    "date": "2026-10-27",
+    "name": "Easy run",
+    "km": 5.15,
+    "climb": 72,
+    "pace": "6:19 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-10-25",
+    "name": "Long run",
+    "km": 10.9,
+    "climb": 26,
+    "pace": "6:19 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-10-22",
+    "name": "Tempo run",
+    "km": 6.16,
+    "climb": 24,
+    "pace": "6:11 /km",
+    "gear": "s2"
+   },
+   {
+    "date": "2026-10-20",
+    "name": "Easy run",
+    "km": 5.98,
+    "climb": 72,
+    "pace": "6:18 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-10-18",
+    "name": "Trail run",
+    "km": 11.18,
+    "climb": 235,
+    "pace": "7:48 /km",
+    "gear": "s3"
+   },
+   {
+    "date": "2026-10-13",
+    "name": "Easy run",
+    "km": 5.99,
+    "climb": 31,
+    "pace": "6:14 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-10-08",
+    "name": "Tempo run",
+    "km": 6.54,
+    "climb": 77,
+    "pace": "6:12 /km",
+    "gear": "s2"
+   },
+   {
+    "date": "2026-10-06",
+    "name": "Easy run",
+    "km": 5.6,
+    "climb": 46,
+    "pace": "6:18 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-10-04",
+    "name": "Long run",
+    "km": 9.84,
+    "climb": 72,
+    "pace": "6:11 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-09-29",
+    "name": "Easy run",
+    "km": 5.52,
+    "climb": 57,
+    "pace": "6:17 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-09-27",
+    "name": "Long run",
+    "km": 10.23,
+    "climb": 37,
+    "pace": "6:16 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-09-22",
+    "name": "Easy run",
+    "km": 6.2,
+    "climb": 36,
+    "pace": "6:11 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-09-20",
+    "name": "Trail run",
+    "km": 9.22,
+    "climb": 236,
+    "pace": "7:49 /km",
+    "gear": "s3"
+   },
+   {
+    "date": "2026-09-17",
+    "name": "Tempo run",
+    "km": 6.51,
+    "climb": 45,
+    "pace": "6:11 /km",
+    "gear": "s2"
+   },
+   {
+    "date": "2026-09-15",
+    "name": "Easy run",
+    "km": 6.31,
+    "climb": 79,
+    "pace": "6:11 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-09-13",
+    "name": "Long run",
+    "km": 9.67,
+    "climb": 25,
+    "pace": "6:14 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-09-10",
+    "name": "Tempo run",
+    "km": 6.8,
+    "climb": 48,
+    "pace": "6:17 /km",
+    "gear": "s2"
+   },
+   {
+    "date": "2026-09-08",
+    "name": "Easy run",
+    "km": 5.96,
+    "climb": 24,
+    "pace": "6:10 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-09-06",
+    "name": "Long run",
+    "km": 9.09,
+    "climb": 61,
+    "pace": "6:11 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-09-03",
+    "name": "Tempo run",
+    "km": 7.46,
+    "climb": 72,
+    "pace": "6:14 /km",
+    "gear": "s2"
+   },
+   {
+    "date": "2026-09-01",
+    "name": "Easy run",
+    "km": 6.24,
+    "climb": 58,
+    "pace": "6:10 /km",
+    "gear": "s1"
+   },
+   {
+    "date": "2026-08-27",
+    "name": "Tempo run",
+    "km": 6.32,
+    "climb": 45,
+    "pace": "6:13 /km",
+    "gear": "s2"
+   },
+   {
+    "date": "2026-08-25",
+    "name": "Easy run",
+    "km": 5.23,
+    "climb": 52,
+    "pace": "6:15 /km",
+    "gear": "s1"
+   }
+  ],
+  "gear": [
+   {
+    "id": "s1",
+    "name": "Brooks Ghost 16",
+    "km": 520
+   },
+   {
+    "id": "s2",
+    "name": "Saucony Endorphin Speed 4",
+    "km": 180
+   },
+   {
+    "id": "s3",
+    "name": "Hoka Speedgoat 6",
+    "km": 60
+   }
+  ]
+ },
+ "live": {
+  "enabled": false
+ },
+ "sources": [
+  {
+   "text": "Strava snapshot 30/11/2026 (fictional athlete)"
+  },
+  {
+   "text": "Health data shared by the athlete"
+  }
+ ]
+}

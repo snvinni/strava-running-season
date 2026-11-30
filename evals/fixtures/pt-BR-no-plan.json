@@ -1,0 +1,265 @@
+{
+ "meta": {
+  "lang": "pt-BR",
+  "title": "Temporada · Bia",
+  "brand": "Corrida 2027"
+ },
+ "labels": {
+  "nav": {
+   "overview": "Visão geral",
+   "races": "Provas",
+   "volume": "Volume",
+   "plan": "Plano",
+   "health": "Saúde",
+   "shoes": "Tênis"
+  },
+  "kWeek": "esta semana · real / plano",
+  "kAvg": "média das últimas 4 semanas",
+  "kLong": "corrida mais longa em 4 semanas",
+  "kPhase": "fase atual",
+  "kPhaseStart": "início do plano",
+  "kPhaseEnd": "temporada encerrada",
+  "kNoPlan": "sem plano",
+  "week": "Semana",
+  "days": "dias",
+  "day": "dia",
+  "today": "Hoje",
+  "tomorrow": "amanhã",
+  "inDays": "em {n} dias",
+  "done": "realizada",
+  "legendReal": "Real · Strava",
+  "legendPlan": "Plano",
+  "legendEasy": "Semana leve",
+  "km": "km",
+  "kmWeek": "km/sem",
+  "cols": {
+   "week": "Sem",
+   "start": "Início",
+   "total": "Total",
+   "long": "Longão",
+   "quality": "Qualidade",
+   "shoes": "Tênis",
+   "climb": "Subida",
+   "done": "Cumprido"
+  },
+  "slots": {
+   "easy": "Fác",
+   "quality": "Qual",
+   "long": "Lon"
+  },
+  "slotsFull": {
+   "phase": "Fase",
+   "easy": "Fácil",
+   "quality": "Qualidade",
+   "long": "Longão"
+  },
+  "inProgress": "em curso",
+  "shoeNow": "Strava agora",
+  "shoeAt": "Strava em {d}",
+  "shoeToBuy": "a comprar",
+  "shoeAtRace": "Em {r} · {d}",
+  "shoeRetire": "Aposentar · sem {w}",
+  "gearWarn": "avaliar troca",
+  "gearEmpty": "Disponível com o Strava conectado.",
+  "runsEmpty": "Nenhuma corrida no período.",
+  "status": {
+   "connecting": "Strava · conectando",
+   "updating": "Strava · atualizando",
+   "retry": "Strava · nova tentativa",
+   "live": "Strava ao vivo · {t}",
+   "snapshot": "Retrato do Strava · {t}",
+   "offline": "Dados ao vivo só no claude.ai",
+   "refresh": "Atualizar",
+   "tryAgain": "Tentar de novo",
+   "approve": "Liberar Strava",
+   "approval": "O Strava precisa de aprovação para esta página",
+   "notConnected": "Strava não conectado",
+   "selection": "Escolha a conexão do Strava",
+   "reauth": "Reconecte o Strava",
+   "notInManifest": "Acesso ao Strava recusado para esta página",
+   "policy": "Strava bloqueado pela organização",
+   "toolError": "O Strava respondeu com erro",
+   "noResponse": "Strava sem resposta agora"
+  }
+ },
+ "cover": {
+  "eyebrow": "Visão geral · dados do Strava //",
+  "title": "Corrida em 2027",
+  "lead": "Sem prova marcada. O objetivo é manter o que você já faz: três corridas por semana, cerca de 18 km.",
+  "focus": "18 km",
+  "focusLabel": "média semanal desejada"
+ },
+ "findingsHead": {
+  "eyebrow": "Leitura //",
+  "title": "Três pontos"
+ },
+ "findings": [
+  {
+   "tone": "ok",
+   "title": "Rotina estável",
+   "text": "Três corridas por semana em 11 das últimas 12 semanas (Strava)."
+  },
+  {
+   "tone": "warn",
+   "title": "Tênis no fim",
+   "text": "O único tênis registrado tem 610 km."
+  },
+  {
+   "title": "Ritmo fácil melhorou",
+   "text": "As corridas leves ficaram cerca de 12 s/km mais rápidas desde agosto. Estimativa feita com o ritmo médio."
+  }
+ ],
+ "asked": [
+  {
+   "q": "Objetivo",
+   "a": "Continuar como estou."
+  }
+ ],
+ "volume": {
+  "eyebrow": "Volume semanal //",
+  "title": "Últimas semanas",
+  "lead": "Quilômetros por semana registrados no Strava."
+ },
+ "shoes": {
+  "eyebrow": "Tênis //",
+  "title": "Um par só",
+  "lead": "Todas as corridas no mesmo tênis.",
+  "baseDate": "2026-11-30",
+  "replaceAt": [
+   600,
+   800
+  ],
+  "rotation": [
+   {
+    "key": "one",
+    "name": "Ride",
+    "fullName": "Saucony Ride 17",
+    "stravaId": "g1",
+    "baseKm": 610,
+    "color": "ink",
+    "role": "Tudo",
+    "use": "Todas as corridas.",
+    "note": "Já na faixa de troca. Vale comprar o próximo."
+   }
+  ],
+  "gearTitle": "No Strava agora",
+  "gearNote": "Linha vermelha em 600 km.",
+  "runsTitle": "Últimas corridas"
+ },
+ "snapshot": {
+  "takenAt": "2026-11-30",
+  "runs": [
+   {
+    "date": "2026-11-03",
+    "name": "Corrida",
+    "km": 6.1,
+    "climb": 30,
+    "pace": "5:58 /km",
+    "gear": "g1"
+   },
+   {
+    "date": "2026-11-05",
+    "name": "Corrida",
+    "km": 6.1,
+    "climb": 30,
+    "pace": "5:58 /km",
+    "gear": "g1"
+   },
+   {
+    "date": "2026-11-08",
+    "name": "Corrida",
+    "km": 6.1,
+    "climb": 30,
+    "pace": "5:58 /km",
+    "gear": "g1"
+   },
+   {
+    "date": "2026-11-10",
+    "name": "Corrida",
+    "km": 6.1,
+    "climb": 30,
+    "pace": "5:58 /km",
+    "gear": "g1"
+   },
+   {
+    "date": "2026-11-12",
+    "name": "Corrida",
+    "km": 6.1,
+    "climb": 30,
+    "pace": "5:58 /km",
+    "gear": "g1"
+   },
+   {
+    "date": "2026-11-15",
+    "name": "Corrida",
+    "km": 6.1,
+    "climb": 30,
+    "pace": "5:58 /km",
+    "gear": "g1"
+   },
+   {
+    "date": "2026-11-17",
+    "name": "Corrida",
+    "km": 6.1,
+    "climb": 30,
+    "pace": "5:58 /km",
+    "gear": "g1"
+   },
+   {
+    "date": "2026-11-19",
+    "name": "Corrida",
+    "km": 6.1,
+    "climb": 30,
+    "pace": "5:58 /km",
+    "gear": "g1"
+   },
+   {
+    "date": "2026-11-22",
+    "name": "Corrida",
+    "km": 6.1,
+    "climb": 30,
+    "pace": "5:58 /km",
+    "gear": "g1"
+   },
+   {
+    "date": "2026-11-24",
+    "name": "Corrida",
+    "km": 6.1,
+    "climb": 30,
+    "pace": "5:58 /km",
+    "gear": "g1"
+   },
+   {
+    "date": "2026-11-26",
+    "name": "Corrida",
+    "km": 6.1,
+    "climb": 30,
+    "pace": "5:58 /km",
+    "gear": "g1"
+   },
+   {
+    "date": "2026-11-29",
+    "name": "Corrida",
+    "km": 6.1,
+    "climb": 30,
+    "pace": "5:58 /km",
+    "gear": "g1"
+   }
+  ],
+  "gear": [
+   {
+    "id": "g1",
+    "name": "Saucony Ride 17",
+    "km": 610
+   }
+  ]
+ },
+ "live": {
+  "enabled": false
+ },
+ "sources": [
+  {
+   "text": "Retrato do Strava 30/11/2026 (atleta fictícia)"
+  }
+ ]
+}

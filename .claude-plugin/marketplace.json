@@ -1,0 +1,11 @@
+{
+  "name": "strava-running-season",
+  "owner": { "name": "Vinicius" },
+  "plugins": [
+    {
+      "name": "strava-running-season",
+      "source": "./",
+      "description": "Personal running-season page from your Strava data."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "strava-running-season",
+  "version": "0.1.0",
+  "description": "Personal running-season page from your Strava data: interview, data-driven questions, plan, shoe rotation and health, in one consistent design.",
+  "author": { "name": "Vinicius" },
+  "keywords": ["strava", "running", "training-plan", "marathon", "trail", "shoes"]
+}
